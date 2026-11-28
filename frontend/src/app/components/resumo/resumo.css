@@ -1,0 +1,41 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--superficie);
+  border-radius: 12px;
+  padding: 16px 20px;
+  border-top: 4px solid var(--borda);
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rotulo {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.receita { border-top-color: var(--verde); }
+.receita strong { color: var(--verde); }
+.despesa { border-top-color: var(--vermelho); }
+.despesa strong { color: var(--vermelho); }
+.saldo { border-top-color: var(--azul); }
+.saldo strong { color: var(--azul); }
+.saldo.negativo { border-top-color: var(--vermelho); }
+.saldo.negativo strong { color: var(--vermelho); }
+
+@media (max-width: 640px) {
+  .cards { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,31 @@
+<header class="topo">
+  <h1>Gestor Financeiro Pessoal</h1>
+  <p>Controle suas receitas e despesas</p>
+</header>
+
+<main class="conteudo">
+  @if (erro()) {
+    <div class="alerta" role="alert">
+      {{ erro() }}
+      <button type="button" class="link" (click)="erro.set('')">Fechar</button>
+    </div>
+  }
+
+  <app-resumo [resumo]="resumo()" />
+
+  <div class="grade">
+    <app-movimentacao-form
+      [movimentacao]="emEdicao()"
+      [salvando]="salvando()"
+      (salvar)="salvar($event)"
+      (cancelar)="emEdicao.set(null)"
+    />
+    <app-movimentacao-lista
+      [movimentacoes]="movimentacoes()"
+      [carregando]="carregando()"
+      (editar)="editar($event)"
+      (excluir)="excluir($event)"
+      (filtrar)="filtrar($event)"
+    />
+  </div>
+</main>

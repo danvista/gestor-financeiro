@@ -1,0 +1,20 @@
+# Dependências (reinstaladas com npm install)
+node_modules/
+
+# Variáveis de ambiente (use backend/.env.example como modelo)
+.env
+
+# Dados locais do MongoDB
+mongo-data/
+
+# Build e cache do Angular
+dist/
+.angular/
+
+# Configuração local do Claude
+.claude/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+*.log

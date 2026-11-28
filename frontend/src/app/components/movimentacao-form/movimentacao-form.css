@@ -1,0 +1,60 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tipos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tipo {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.tipo input { display: none; }
+.tipo.receita.ativo { background: var(--verde-fundo); border-color: var(--verde); color: var(--verde); }
+.tipo.despesa.ativo { background: var(--vermelho-fundo); border-color: var(--vermelho); color: var(--vermelho); }
+
+.msg-erro {
+  color: var(--vermelho);
+  margin-top: -6px;
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.acoes button { flex: 1; }

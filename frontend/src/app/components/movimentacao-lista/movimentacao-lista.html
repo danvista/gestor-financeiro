@@ -1,0 +1,77 @@
+<section class="painel">
+  <div class="cabecalho">
+    <h2>Movimentações</h2>
+    @if (temFiltro()) {
+      <button type="button" class="link" (click)="limpar()">Limpar filtros</button>
+    }
+  </div>
+
+  <div class="filtros">
+    <label>
+      Tipo
+      <select [(ngModel)]="filtros.tipo" (ngModelChange)="aplicar()">
+        <option value="">Todos</option>
+        <option value="receita">Receitas</option>
+        <option value="despesa">Despesas</option>
+      </select>
+    </label>
+    <label>
+      Categoria
+      <select [(ngModel)]="filtros.categoria" (ngModelChange)="aplicar()">
+        <option value="">Todas</option>
+        @for (c of categorias; track c.nome) {
+          <option [value]="c.nome">{{ c.nome }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      De
+      <input type="date" [(ngModel)]="filtros.inicio" (ngModelChange)="aplicar()" />
+    </label>
+    <label>
+      Até
+      <input type="date" [(ngModel)]="filtros.fim" (ngModelChange)="aplicar()" />
+    </label>
+  </div>
+
+  <div class="etiquetas">
+    @for (c of categorias; track c.nome) {
+      <button
+        type="button"
+        class="etiqueta"
+        [style.--cor]="c.cor"
+        [class.ativa]="filtros.categoria === c.nome"
+        (click)="alternarCategoria(c.nome)"
+      >
+        {{ c.nome }}
+      </button>
+    }
+  </div>
+
+  @if (carregando()) {
+    <p class="vazio">Carregando…</p>
+  } @else if (movimentacoes().length === 0) {
+    <p class="vazio">Nenhuma movimentação encontrada.</p>
+  } @else {
+    <ul class="lista">
+      @for (m of movimentacoes(); track m._id) {
+        <li class="item" [style.--cor]="cor(m.categoria)">
+          <div class="info">
+            <span class="descricao">{{ m.descricao }}</span>
+            <span class="meta">
+              <span class="badge">{{ m.categoria }}</span>
+              {{ m.data | date: 'dd/MM/yyyy' : 'UTC' }}
+            </span>
+          </div>
+          <span class="valor" [class.receita]="m.tipo === 'receita'" [class.despesa]="m.tipo === 'despesa'">
+            {{ m.tipo === 'receita' ? '+' : '−' }} {{ m.valor | currency: 'BRL' }}
+          </span>
+          <div class="botoes">
+            <button type="button" title="Editar" (click)="editar.emit(m)">✎</button>
+            <button type="button" title="Excluir" class="perigo" (click)="excluir.emit(m)">✕</button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>
